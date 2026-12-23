@@ -1,0 +1,23 @@
+# Credentials & personal secrets
+.credentials.yaml
+.credentials.yml
+.anonymous-user-id
+.env
+.env.*
+*.key
+*.pem
+*.token
+
+# Runtime, caches & user data
+node_modules/
+dsh-runtimes/
+attachments/
+sessions/
+storages/
+llm-deepseek/
+browser-artifacts/
+*.log
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db

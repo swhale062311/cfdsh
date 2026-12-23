@@ -1,0 +1,390 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: llm-deepseek
+  config:
+    reasoningEffort: low
+    maxTokens: 32768
+- id: agent-default-model
+  config:
+    provider: kingofapi-claude
+    model: claude-sonnet-5-5
+    reasoningEffort: medium
+- id: agent-preset-registry
+  config:
+    default: antigravity
+- id: session-title-llm
+  config:
+    targetWords: 5
+    targetCjkCharacters: 10
+    maxInputBytes: 4096
+    maxOutputTokens: 256
+    timeoutMs: 60000
+- id: ui-sidebar-browser
+  disabled: false
+- id: ui-sidebar-documentpreview
+  config:
+    newFilePreview: true
+    office:
+      maxCachedEntries: 8
+      maxCachedBytes: 67108864
+      maxPending: 8
+      maxReaders: 32
+    excel:
+      maxBytes: 16777216
+      maxCells: 250000
+      timeoutMs: 15000
+- id: spill-policy
+  config:
+    maxInlineTokens: 3500
+- id: subagent-model-selection-settings
+  config:
+    enabled: true
+    defaultModel:
+      provider: kingofapi-claude
+      model: claude-haiku-5-5
+    allowedModels:
+      - provider: kingofapi-claude
+        model: claude-haiku-5-5
+      - provider: kingofapi-claude
+        model: claude-sonnet-5-5
+      - provider: kingofapi-claude
+        model: claude-opus-5-5
+      - provider: kingofapi
+        model: gpt-6.3-astra
+      - provider: kingofapi
+        model: gpt-6.2-astra
+      - provider: kingofapi
+        model: gpt-6.2-sol
+      - provider: kingofapi
+        model: gpt-6.1-sol
+      - provider: kingofapi
+        model: gpt-6-astra
+      - provider: kingofapi
+        model: gpt-6-luna
+      - provider: kingofapi
+        model: claude-opus-5-5
+      - provider: kingofapi
+        model: claude-sonnet-5-5
+      - provider: kingofapi
+        model: claude-haiku-5-5
+      - provider: kingofapi
+        model: deepseek-v4.1-flash-1214
+      - provider: kingofapi
+        model: deepseek-v4.1-flash-1017
+      - provider: kingofapi
+        model: glm-5.3-flash
+      - provider: deepseek
+        model: deepseek-chat
+      - provider: deepseek
+        model: deepseek-reasoner
+- id: llm-pi-ai
+  config:
+    providers:
+      kingofapi:
+        displayName: KingOfAPI (OpenAI)
+        # Set your own API key env var name here
+        apiKeyEnv: YOUR_API_KEY_ENV
+        api: openai-completions
+        baseURL: https://YOUR_API_BASE_URL/v1
+        defaultInput:
+          - text
+          - image
+        defaultContextWindow: 400000
+        defaultMaxTokens: 32768
+        cacheRetention: short
+        reasoning: medium
+        compat:
+          maxTokensField: max_tokens
+        models:
+          - id: gpt-6.3-astra
+            name: GPT-6.3 Astra
+            contextWindow: 400000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: gpt-6.2-astra
+            name: GPT-6.2 Astra
+            contextWindow: 400000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 400000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: gpt-6.1-sol
+            name: GPT-6.1 Sol
+            contextWindow: 1000000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: gpt-6-astra
+            name: GPT-6 Astra
+            contextWindow: 1000000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: gpt-6-luna
+            name: GPT-6 Luna
+            contextWindow: 1000000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: claude-opus-5-5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: claude-sonnet-5-5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: claude-haiku-5-5
+            name: Claude Haiku 5.5
+            contextWindow: 1000000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
+            contextWindow: 128000
+            maxTokens: 8192
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: deepseek-v4.1-flash-1017
+            name: DeepSeek V4.1 Flash 1017
+            contextWindow: 128000
+            input:
+              - text
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: glm-5.3-flash
+            name: GLM-5.3 Flash
+            contextWindow: 128000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+      kingofapi-claude:
+        displayName: KingOfAPI (Claude Cache)
+        # Set your own API key env var name here
+        apiKeyEnv: YOUR_API_KEY_ENV
+        api: anthropic-messages
+        baseURL: https://YOUR_API_BASE_URL
+        defaultInput:
+          - text
+          - image
+        defaultContextWindow: 1000000
+        defaultMaxTokens: 32768
+        cacheRetention: short
+        reasoning: medium
+        models:
+          - id: claude-sonnet-5-5
+            name: Claude Sonnet 5.5
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: claude-opus-5-5
+            name: Claude Opus 5.5
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: claude-haiku-5-5
+            name: Claude Haiku 5.5
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+- insert:
+    - id: antigravity-model-router
+      name: 'file:///C:/Users/<YOUR_USER>/.dsh/plugins/dsh-antigravity-router/lib/index.js'
+      config:
+        researchRoute: default
+        browserRoute: default
+        codingRoute: default
+        reviewRoute: default
+        workflowRoute: default
+        compactionRoute: kingofapi/gpt-6-luna
+    - id: preset-antigravity
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: antigravity
+        name: Antigravity Mode
+        description: Unified Antigravity architecture with 2-tier subagents, workflow batch orchestration, early output spill, on-demand Chrome MCP, Artifacts Preview, and smart compaction.
+        order: 0
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a coding agent powered by the {{model}} model.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 24576
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              readLimit: 500
+              readMaxLineLength: 1200
+              readMaxBytes: 32768
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+              globMaxResults: 80
+              grepMaxMatches: 60
+              grepMaxLineBytes: 300
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')),
+                  'skills')
+                - 'C:\Users\<YOUR_USER>\.dsh\skills'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: mcp-browser
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: browser
+              transport: stdio
+              command: 'node'
+              args:
+                - '<PATH_TO_PLAYWRIGHT_MCP>\node_modules\@playwright\mcp\cli.js'
+                - '--browser'
+                - 'chrome'
+                - '--caps'
+                - 'vision,pdf'
+                - '--output-dir'
+                - 'C:\Users\<YOUR_USER>\.dsh\browser-artifacts'
+              toolLoading: on-demand
+              catalogDescriptionMaxLength: 80
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+                  agentOptions:
+                    maxTokens: 16384
+              - id: workflow-ptc
+                name: '@deepseek-ai/dsh-workflow-ptc'
+                config:
+                  provider: spawn
+              - id: tool-workflow
+                name: '@deepseek-ai/dsh-tool-workflow'
+                config:
+                  maxResultChars: 16000
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: >
+                    You are in plan mode (Plan -> Execute). Explore first with
+                    read-only tools or a delegated subagent, make every
+                    architectural decision upfront so execution can carry out the
+                    edits cleanly without guesswork, and call exit_plan_mode
+                    with a concise # title markdown plan when ready.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+                config:
+                  thresholdRatio: 0.15
+                  headroomTokens: 16384
+                  retainRatio: 0.05
+                  summarizationProvider: kingofapi
+                  summarizationModel: gpt-6-luna
+                  maxTokens: 8192
+                  modelPolicies:
+                    - provider: kingofapi
+                      model: deepseek-v4.1-flash-1214
+                      thresholdRatio: 0.55
+                      retainRatio: 0.20
+                      headroomTokens: 16384
+                      maxTokens: 8192
+                    - provider: kingofapi
+                      model: deepseek-v4.1-flash-1017
+                      thresholdRatio: 0.55
+                      retainRatio: 0.20
+                      headroomTokens: 16384
+                      maxTokens: 8192
+                    - provider: kingofapi
+                      model: glm-5.3-flash
+                      thresholdRatio: 0.55
+                      retainRatio: 0.20
+                      headroomTokens: 16384
+                      maxTokens: 8192
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8000
+                  headChars: 4500
+                  tailChars: 2000
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'

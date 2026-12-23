@@ -1,0 +1,22 @@
+{
+  "name": "dsh-antigravity-router",
+  "version": "1.0.0",
+  "description": "Giao diện trực quan tùy biến Model Điều Phối, Subagent theo vai trò và Nén ngữ cảnh cho Antigravity Mode",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes"
+      ],
+      "platform": "web"
+    }
+  }
+}
