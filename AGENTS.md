@@ -21,9 +21,12 @@ Act as a careful engineering agent. Respect the user's active Orchestrator model
 - **Spill File Recovery:** When tool, `glob`, or `grep` output reports `(Omitted N bytes. Full formatted result stored at: ...)`, inspect that `.txt` file using `grep` or bounded `read` (`offset`/`limit`) instead of re-running commands.
 - **Live web & UI (`subagent` + `mcp__browser__load_tools`):** Delegate multi-step browser tasks to `subagent` and instruct it to call `mcp__browser__load_tools` in its isolated scope. Never bypass CAPTCHAs or login gates.
 
-## Quest Splitting & Ceiling Guard
-- **Quest Splitting:** Proactively split large quests into focused subtasks. Delegate broad research to `subagent`/`workflow` to isolate context.
-- **Bounded Reads & Batching:** Read large files in chunks (`offset`/`limit`) and batch multi-file operations.
+## Quest Splitting, Cache Preservation & Cost Guard (≤ $1 / 100M tokens)
+- **Default Thinking OFF:** Keep `reasoningEffort: off` (disables `thinking`) for routine reads, edits, shell commands, and UI checks — thinking tokens can dominate output cost (output is **200×** cache hit on DeepSeek Flash). Enable `low`/`high` only for genuinely hard debugging or architecture design.
+- **Zero Mid-Session Model Switching:** Never switch provider/model inside a session whose context exceeds ~30K tokens (one switch on a large session triggers a 100% cache miss). Start a fresh session with a 5-10 line summary instead.
+- **No History Mutation:** Keep `tool-result-pruner` disabled and `compaction-basic` at high thresholds (`0.82–0.85`); cap oversized tool outputs upfront via `spill-policy`.
+- **Quest Splitting & Bounded Reads:** Split unrelated quests into fresh sessions; read targeted ranges only (`offset`/`limit`) and keep edits surgical to minimize output tokens.
+- **Off-Peak Scheduling:** When possible, run heavy DeepSeek Official batches outside peak hours (`01:00–04:00` & `06:00–10:00` UTC Mon–Fri = `08:00–11:00` & `13:00–17:00` GMT+7) for 50% lower pricing.
 - **Output Guard (128K/8K):** Split long responses and file writes into chunks (<6,000 tokens per turn) to avoid the 8,192-token output ceiling.
 - **Progress Checkpoints:** Record progress and next steps via `todo_write` or a short checkpoint file before context exhaustion or compaction.
 

@@ -3,8 +3,11 @@
 # overrides, disables, and insert lists; `!!js` expressions allowed).
 - id: llm-deepseek
   config:
-    reasoningEffort: low
-    maxTokens: 32768
+    # Default thinking OFF -> sends thinking: { type: "disabled" } (cuts ~81% output tokens).
+    # Uncomment `thinking: disabled` below to hard-lock thinking OFF in the UI too.
+    # thinking: disabled
+    reasoningEffort: 'off'
+    maxTokens: 16384
 - id: agent-preset-registry
   config:
     default: antigravity
@@ -32,7 +35,7 @@
       timeoutMs: 15000
 - id: spill-policy
   config:
-    maxInlineTokens: 3500
+    maxInlineTokens: 2500
 - id: subagent-model-selection-settings
   config:
     enabled: true
@@ -246,6 +249,8 @@
               maxBytes: 24576
           - id: time-context
             name: '@deepseek-ai/dsh-time-context'
+            config:
+              refreshIntervalMs: 3600000
           - id: tool-bash
             name: '@deepseek-ai/dsh-tool-bash'
             disabled: !!js process.platform === 'win32'
@@ -255,15 +260,15 @@
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
             config:
-              readLimit: 500
+              readLimit: 300
               readMaxLineLength: 1200
-              readMaxBytes: 32768
+              readMaxBytes: 20480
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
               sampleOverCapGlobResults: false
-              globMaxResults: 80
-              grepMaxMatches: 60
+              globMaxResults: 50
+              grepMaxMatches: 40
               grepMaxLineBytes: 300
           - id: tool-jobs
             name: '@deepseek-ai/dsh-tool-jobs'
@@ -344,39 +349,43 @@
               - id: compaction-basic
                 name: '@deepseek-ai/dsh-compaction-basic'
                 config:
-                  thresholdRatio: 0.15
-                  headroomTokens: 16384
-                  retainRatio: 0.05
+                  # High thresholds prevent compaction thrashing that destroys KV prefix cache
+                  thresholdRatio: 0.85
+                  headroomTokens: 32768
+                  retainRatio: 0.20
                   summarizationProvider: kingofapi
                   summarizationModel: gpt-6-luna
                   maxTokens: 8192
                   modelPolicies:
                     - provider: kingofapi
                       model: deepseek-v4.1-flash-1214
-                      thresholdRatio: 0.55
-                      retainRatio: 0.20
-                      headroomTokens: 16384
+                      thresholdRatio: 0.82
+                      retainRatio: 0.25
+                      headroomTokens: 8192
                       maxTokens: 8192
                     - provider: kingofapi
                       model: deepseek-v4.1-flash-1017
-                      thresholdRatio: 0.55
-                      retainRatio: 0.20
-                      headroomTokens: 16384
+                      thresholdRatio: 0.82
+                      retainRatio: 0.25
+                      headroomTokens: 8192
                       maxTokens: 8192
                     - provider: kingofapi
                       model: glm-5.3-flash
-                      thresholdRatio: 0.55
-                      retainRatio: 0.20
-                      headroomTokens: 16384
+                      thresholdRatio: 0.82
+                      retainRatio: 0.25
+                      headroomTokens: 8192
                       maxTokens: 8192
               - id: command-compact
                 name: '@deepseek-ai/dsh-command-compact'
               - id: tool-result-pruner
                 name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                # Disabled: mutating older tool outputs breaks prefix KV cache.
+                # spill-policy caps oversized outputs upfront instead.
+                disabled: true
                 config:
-                  thresholdChars: 8000
-                  headChars: 4500
-                  tailChars: 2000
+                  thresholdChars: 64000
+                  headChars: 32000
+                  tailChars: 16000
           - id: tool-todo
             name: '@deepseek-ai/dsh-tool-todo'
             config:
@@ -414,4 +423,4 @@
   config:
     provider: kingofapi
     model: deepseek-v4.1-flash-1214
-    reasoningEffort: high
+    reasoningEffort: 'off'

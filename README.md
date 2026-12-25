@@ -49,6 +49,21 @@ cfdsh/
    - Mở DeepSeek Harness → **Settings → Điều phối & Subagent** để chọn model mặc định và model cho từng vai trò (`Research`, `Browser`, `Coding`, `Review`, `Workflow`, `Compaction`).
    - Tên route mẫu mặc định trong template là `kingofapi` / `kingofapi-claude` / `deepseek-official` / `deepseek`; bạn có thể đổi tên provider/model cho khớp với endpoint của mình trong `cordis.patch.yml` và `plugins/dsh-antigravity-router/lib/client.js`.
 
+## Tối ưu KV Cache & Chi phí (mục tiêu ≤ \$1 / 100M tokens trên `deepseek-flash`)
+
+Cấu hình mặc định đã được tinh chỉnh để đạt **tỷ lệ cache hit ~99%+** và cắt giảm tối đa output tokens:
+
+- **Tắt thinking mặc định (`llm-deepseek: reasoningEffort: 'off'`, `maxTokens: 16384`)**: DSH tự gửi `thinking: { type: "disabled" }` — giảm ~80% output tokens (output đắt gấp **200×** cache hit). Lưu ý luôn bọc `'off'` trong dấu nháy để YAML không parse nhầm thành boolean `false`. Có thể bật lại `low`/`high` trong UI khi debug khó, hoặc bỏ comment `thinking: disabled` để khoá cứng tắt thinking.
+- **Chống compaction thrashing (`compaction-basic`)**: nâng `thresholdRatio` từ `0.15` → **`0.85`**, `retainRatio` từ `0.05` → **`0.20`**, `headroomTokens: 32768` (và `0.82` / `0.25` / `8192` cho model 128K) để không nén liên tục làm vỡ prefix cache.
+- **Tắt `tool-result-pruner` (`disabled: true`)**: tránh sửa ngược tool output cũ trong history (phá vỡ KV prefix cache); thay bằng `spill-policy: maxInlineTokens: 2500` để chặn output quá lớn ngay từ đầu trước khi vào history.
+- **Giảm nhiễu timestamp (`time-context: refreshIntervalMs: 3600000`)**: 1 giờ thay vì 10 phút mặc định.
+- **Thu gọn đọc/tìm file (`tool-fs` / `tool-fs-search`)**: `readLimit: 300`, `readMaxBytes: 20480`, `globMaxResults: 50`, `grepMaxMatches: 40`.
+- **Preset UI mới — `🧊 Siêu Cache DeepSeek (≤ $1 / 100M)`** trong **Settings → Điều phối & Subagent**: giữ toàn bộ main + subagent + compaction cùng một route `deepseek-official/deepseek-flash@off` để tránh đổi model giữa session (đổi model ở context lớn gây 100% cache miss).
+- **Mẹo giờ Off-Peak (giảm 50%)**: tránh chạy batch nặng trong khung Peak của DeepSeek (`01:00–04:00` & `06:00–10:00` UTC T2–T6, tức `08:00–11:00` & `13:00–17:00` GMT+7).
+
+> Ước tính thực tế với `deepseek-flash` **off-peak** (99% cache hit, 0.6% miss, 0.4% output khi tắt thinking):
+> `99 × $0.003 + 0.6 × $0.15 + 0.4 × $0.60 =` **`$0.63` / 100M tokens** (~159M tokens / \$1).
+
 ## Đã loại bỏ khỏi repo
 - `.credentials.yaml`, `.anonymous-user-id`, `.env*`, `*.key`
 - `node_modules/`, `dsh-runtimes/`

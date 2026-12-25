@@ -27,6 +27,7 @@ window.__ModuleLoader__.load({
 
     const EFFORTS = [
       { value: "default", label: "Mặc định" },
+      { value: "off", label: "Tắt (Off — Tiết kiệm nhất)" },
       { value: "low", label: "Thấp (Low)" },
       { value: "medium", label: "Trung bình (Medium)" },
       { value: "high", label: "Cao (High)" }
@@ -49,16 +50,31 @@ window.__ModuleLoader__.load({
         })
       },
       {
+        id: "deepseek-ultra",
+        label: "🧊 Siêu Cache DeepSeek (≤ $1 / 100M)",
+        build: () => ({
+          mainRoute: "deepseek-official/deepseek-flash",
+          mainEffort: "off",
+          subDefault: "deepseek-official/deepseek-flash",
+          researchRoute: "default",
+          browserRoute: "default",
+          codingRoute: "default",
+          reviewRoute: "default",
+          workflowRoute: "default",
+          compactionRoute: "deepseek-official/deepseek-flash"
+        })
+      },
+      {
         id: "eco",
         label: "💸 Siêu Tiết Kiệm",
         build: () => ({
           mainRoute: "kingofapi/deepseek-v4.1-flash-1214",
-          mainEffort: "low",
+          mainEffort: "off",
           subDefault: "kingofapi/gpt-6-luna",
-          researchRoute: "kingofapi/gpt-6-luna@low",
-          browserRoute: "kingofapi/deepseek-v4.1-flash-1214@low",
-          codingRoute: "kingofapi/deepseek-v4.1-flash-1214@medium",
-          reviewRoute: "kingofapi-claude/claude-haiku-5-5@medium",
+          researchRoute: "kingofapi/gpt-6-luna@off",
+          browserRoute: "kingofapi/deepseek-v4.1-flash-1214@off",
+          codingRoute: "kingofapi/deepseek-v4.1-flash-1214@low",
+          reviewRoute: "kingofapi-claude/claude-haiku-5-5@low",
           workflowRoute: "kingofapi/gpt-6-luna",
           compactionRoute: "kingofapi/gpt-6-luna"
         })
@@ -101,7 +117,7 @@ window.__ModuleLoader__.load({
       const idx = raw.lastIndexOf("@");
       if (idx > 0) {
         const eff = raw.slice(idx + 1);
-        if (eff === "low" || eff === "medium" || eff === "high") {
+        if (eff === "off" || eff === "low" || eff === "medium" || eff === "high") {
           return { model: raw.slice(0, idx), effort: eff };
         }
       }

@@ -78,7 +78,7 @@ export function parseRoute(raw = 'default') {
   if (trimmed === 'default' || trimmed === 'auto') {
     return { mode: trimmed };
   }
-  const m = /^([A-Za-z0-9._-]+)\/([A-Za-z0-9._:/-]+?)(?:@(low|medium|high))?$/.exec(trimmed);
+  const m = /^([A-Za-z0-9._-]+)\/([A-Za-z0-9._:/-]+?)(?:@(off|low|medium|high))?$/.exec(trimmed);
   if (!m) {
     return { mode: 'default' };
   }
